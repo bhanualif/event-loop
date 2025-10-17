@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+    function orderLogs(logger){
+      logger('A');
+
+      setTimeout(() => logger('B'), 0);
+
+      logger('C');
+    }
+
+    const logs = [];
+    const logger = (msg) => logs.push(msg);
+
+    orderLogs(logger);
+
+    setTimeout(() => {
+      console.log(logs.join(','));
+    }, 10);
+  </script>
+</body>
+</html>
